@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-PDF & EPUB Toolkit v4.1 Pro
-• Главное меню со всеми утилитами
-• Визуальный конструктор (Canvas, асинхронная загрузка, drag-and-drop)
-• Мульти-выбор (Ctrl/Shift), Undo/Redo, Поиск, Экспорт
-• Кэширование превью, логирование
-• Совместимо с Python 3.8+
-"""
 
 import os
 import sys
@@ -379,7 +371,7 @@ def parse_page_spec(spec: str, total: int):
 
 
 def extract_selected_pages(pdf_path: str, spec: str):
-    """🔥 ИСПРАВЛЕНО: вынос re.sub() из f-string"""
+    """ИСПРАВЛЕНО: вынос re.sub() из f-string"""
     with safe_pdf_open(pdf_path) as doc:
         total = doc.page_count
         sel = parse_page_spec(spec, total)
@@ -389,7 +381,7 @@ def extract_selected_pages(pdf_path: str, spec: str):
         for i in sel:
             writer.add_page(doc.load_page(i))
         base, ext = os.path.splitext(pdf_path)
-        # 🔥 Выносим выражение с обратным слэшем из f-string
+        
         safe_spec = re.sub(r'[<>:"/\\|?*]', '_', spec)
         out = f"{base}_pages_{safe_spec}{ext}"
         with open(out, 'wb') as f:
@@ -444,12 +436,12 @@ def extract_pages_from_folder(folder_path, page_spec):
 
 
 def epub_to_pdf(epub_path: str, pdf_path: str):
-    """🔥 ИСПРАВЛЕНО: вынос separator из f-string"""
+    """ИСПРАВЛЕНО: вынос separator из f-string"""
     book = epub.read_epub(epub_path)
     parts = [it.get_body_content().decode('utf-8', errors='ignore')
              for it in book.get_items_of_type(ITEM_DOCUMENT)]
 
-    # 🔥 Выносим строку с обратными слэшами из f-string
+    # Выносим строку с обратными слэшами из f-string
     separator = '<hr style="page-break-after:always;">'
     html = f"<html><head><meta charset='utf-8'></head><body>{separator.join(parts)}</body></html>"
 
